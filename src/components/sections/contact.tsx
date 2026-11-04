@@ -45,9 +45,9 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-28 border-t border-border-divider">
+    <section id="contact" className="py-16 sm:py-24 lg:py-28 border-t border-border-divider scroll-mt-24 sm:scroll-mt-28">
       {/* Consistent Section Header Pattern */}
-      <div className="mb-12">
+      <div className="mb-10 sm:mb-12">
         <p className="label-mono text-xs text-text-secondary mb-2">06 — CONTACT</p>
         <h2 className="section-title text-text-primary mb-3">
           LET&apos;S WORK ON SOMETHING COOL.
@@ -57,29 +57,30 @@ export function Contact() {
         </p>
       </div>
 
-      {/* Main Content: Two columns */}
+      {/* Main Content: Contact info first on mobile, then form card */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         {/* Left Column: Contact info & details */}
-        <div className="lg:col-span-5 flex flex-col justify-between">
+        <div className="lg:col-span-5 flex flex-col justify-between order-1">
           <div>
             <h3 className="card-title text-text-primary mb-4">
               DIRECT REACH
             </h3>
-            <p className="desc-text max-w-[65ch] mb-8">
+            <p className="desc-text max-w-[65ch] mb-6 sm:mb-8 text-sm">
               Whether you have an upcoming project, an internship/job role, or an inquiry, feel free to reach out directly through any of these platforms:
             </p>
 
-            <div className="space-y-4">
+            {/* Large tappable contact cards with min 48px target */}
+            <div className="space-y-3.5">
               <a
                 href="mailto:marcjoefreal@gmail.com"
-                className="flex items-center gap-3 p-3.5 border border-border-card hover:border-text-primary bg-foreground/[0.02] transition-colors group"
+                className="flex items-center gap-3.5 p-4 border border-border-card hover:border-text-primary bg-foreground/[0.02] transition-colors group min-h-[52px]"
               >
-                <div className="p-2 border border-border-card group-hover:border-text-primary">
+                <div className="p-2 border border-border-card group-hover:border-text-primary shrink-0">
                   <Mail className="w-4 h-4 text-text-primary" />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <span className="label-mono text-[11px] text-text-secondary block">EMAIL</span>
-                  <span className="font-sans font-normal text-sm text-text-primary">
+                  <span className="font-sans font-normal text-sm text-text-primary truncate block">
                     marcjoefreal@gmail.com
                   </span>
                 </div>
@@ -89,14 +90,14 @@ export function Contact() {
                 href="https://github.com/MjGuiang03"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 p-3.5 border border-border-card hover:border-text-primary bg-foreground/[0.02] transition-colors group"
+                className="flex items-center gap-3.5 p-4 border border-border-card hover:border-text-primary bg-foreground/[0.02] transition-colors group min-h-[52px]"
               >
-                <div className="p-2 border border-border-card group-hover:border-text-primary">
+                <div className="p-2 border border-border-card group-hover:border-text-primary shrink-0">
                   <FaGithub className="w-4 h-4 text-text-primary" />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <span className="label-mono text-[11px] text-text-secondary block">GITHUB</span>
-                  <span className="font-sans font-normal text-sm text-text-primary">
+                  <span className="font-sans font-normal text-sm text-text-primary truncate block">
                     github.com/MjGuiang03
                   </span>
                 </div>
@@ -106,14 +107,14 @@ export function Contact() {
                 href="https://linkedin.com/in/marc-joefreal-guiang"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 p-3.5 border border-border-card hover:border-text-primary bg-foreground/[0.02] transition-colors group"
+                className="flex items-center gap-3.5 p-4 border border-border-card hover:border-text-primary bg-foreground/[0.02] transition-colors group min-h-[52px]"
               >
-                <div className="p-2 border border-border-card group-hover:border-text-primary">
+                <div className="p-2 border border-border-card group-hover:border-text-primary shrink-0">
                   <FaLinkedin className="w-4 h-4 text-text-primary" />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <span className="label-mono text-[11px] text-text-secondary block">LINKEDIN</span>
-                  <span className="font-sans font-normal text-sm text-text-primary">
+                  <span className="font-sans font-normal text-sm text-text-primary truncate block">
                     linkedin.com/in/marc-joefreal-guiang
                   </span>
                 </div>
@@ -123,12 +124,12 @@ export function Contact() {
         </div>
 
         {/* Right Column: Send a message form card */}
-        <div className="lg:col-span-7">
-          <div className="border border-border-card bg-foreground/[0.02] p-6 sm:p-8">
-            <h3 className="card-title text-text-primary mb-4">
+        <div className="lg:col-span-7 order-2">
+          <div className="border border-border-card bg-foreground/[0.02] p-5 sm:p-7 lg:p-8">
+            <h3 className="card-title text-text-primary mb-3">
               SEND A MESSAGE
             </h3>
-            <p className="desc-text max-w-[65ch] mb-6">
+            <p className="desc-text max-w-[65ch] mb-6 text-sm">
               Send me a direct note and I&apos;ll reply to your email promptly.
             </p>
 
@@ -176,7 +177,7 @@ export function Contact() {
                   name="name"
                   required
                   placeholder="Your full name"
-                  className="font-sans font-normal w-full px-4 py-3 bg-background border border-border-card text-text-primary placeholder:text-text-secondary/70 text-sm focus:outline-none focus:border-text-primary"
+                  className="font-sans font-normal w-full px-4 py-3 bg-background border border-border-card text-text-primary placeholder:text-text-secondary/70 text-base focus:outline-none focus:border-text-primary"
                 />
               </div>
 
@@ -188,8 +189,10 @@ export function Contact() {
                   type="email"
                   name="email"
                   required
+                  inputMode="email"
+                  autoComplete="email"
                   placeholder="your.email@example.com"
-                  className="font-sans font-normal w-full px-4 py-3 bg-background border border-border-card text-text-primary placeholder:text-text-secondary/70 text-sm focus:outline-none focus:border-text-primary"
+                  className="font-sans font-normal w-full px-4 py-3 bg-background border border-border-card text-text-primary placeholder:text-text-secondary/70 text-base focus:outline-none focus:border-text-primary"
                 />
               </div>
 
@@ -202,14 +205,14 @@ export function Contact() {
                   required
                   rows={4}
                   placeholder="What would you like to discuss?"
-                  className="font-sans font-normal w-full px-4 py-3 bg-background border border-border-card text-text-primary placeholder:text-text-secondary/70 text-sm focus:outline-none focus:border-text-primary resize-none"
+                  className="font-sans font-normal w-full px-4 py-3 bg-background border border-border-card text-text-primary placeholder:text-text-secondary/70 text-base focus:outline-none focus:border-text-primary resize-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="btn-outline w-full py-3.5 text-xs gap-2 mt-2 disabled:opacity-50"
+                className="btn-outline w-full py-4 text-xs gap-2 mt-3 disabled:opacity-50 cursor-pointer"
               >
                 <span>{status === "submitting" ? "SENDING..." : "SEND MESSAGE →"}</span>
                 <Send className="w-3.5 h-3.5" />

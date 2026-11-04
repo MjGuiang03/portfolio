@@ -4,9 +4,9 @@ import { motion } from "framer-motion";
 
 export function Experience() {
   return (
-    <section id="experience" className="py-20 sm:py-28 border-t border-border-divider">
+    <section id="experience" className="py-16 sm:py-24 lg:py-28 border-t border-border-divider scroll-mt-24 sm:scroll-mt-28">
       {/* Consistent Section Header Pattern */}
-      <div className="mb-12">
+      <div className="mb-10 sm:mb-12">
         <p className="label-mono text-xs text-text-secondary mb-2">05 — EXPERIENCE & EDUCATION</p>
         <h2 className="section-title text-text-primary mb-3">
           SHOW MY JOURNEY
@@ -16,15 +16,15 @@ export function Experience() {
         </p>
       </div>
 
-      {/* Main Content: Three columns with vertical timelines */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {/* Main Content: Single-column on mobile (<768px), 2-col on tablet, 3-col on desktop */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
         {/* Column 01: Education */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
-          className="border border-border-card bg-foreground/[0.02] p-6 sm:p-8 flex flex-col justify-between hover:border-foreground/45 transition-colors"
+          className="border border-border-card bg-foreground/[0.02] p-5 sm:p-7 lg:p-8 flex flex-col justify-between hover:border-foreground/45 transition-colors"
         >
           <div>
             <div className="flex items-center gap-2 mb-6">
@@ -43,7 +43,7 @@ export function Experience() {
                 <h4 className="font-heading text-xl text-text-primary mb-1">
                   BS IN INFORMATION TECHNOLOGY
                 </h4>
-                <p className="desc-text mb-4">
+                <p className="desc-text mb-4 text-sm">
                   Specialization in Mobile and Web Application · National University - MOA (Pasay City, PH)
                 </p>
 
@@ -70,7 +70,7 @@ export function Experience() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: 0.1 }}
-          className="border border-border-card bg-foreground/[0.02] p-6 sm:p-8 flex flex-col justify-between hover:border-foreground/45 transition-colors"
+          className="border border-border-card bg-foreground/[0.02] p-5 sm:p-7 lg:p-8 flex flex-col justify-between hover:border-foreground/45 transition-colors"
         >
           <div>
             <div className="flex items-center gap-2 mb-6">
@@ -92,8 +92,8 @@ export function Experience() {
                 <p className="label-mono text-xs text-text-primary mb-1">
                   FULL STACK DEVELOPER · PAHINGA
                 </p>
-                <p className="desc-text">
-                  Building a multi-role hiking marketplace and agency fleet booking engine using Next.js, Node.js, and MySQL.
+                <p className="desc-text text-sm">
+                  Building a multi-role hiking marketplace and agency fleet booking engine using Next.js, Node.js, and MongoDB.
                 </p>
               </div>
 
@@ -108,7 +108,7 @@ export function Experience() {
                 <p className="label-mono text-xs text-text-primary mb-1">
                   FULL STACK DEVELOPER · ISANGDIWA
                 </p>
-                <p className="desc-text">
+                <p className="desc-text text-sm">
                   Architected full-stack church management platform featuring Gemini AI analytics, RFID & QR attendance, and multi-tier loans.
                 </p>
               </div>
@@ -122,7 +122,7 @@ export function Experience() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.4, delay: 0.2 }}
-          className="border border-border-card bg-foreground/[0.02] p-6 sm:p-8 flex flex-col justify-between hover:border-foreground/45 transition-colors"
+          className="border border-border-card bg-foreground/[0.02] p-5 sm:p-7 lg:p-8 flex flex-col justify-between hover:border-foreground/45 transition-colors md:col-span-2 lg:col-span-1"
         >
           <div>
             <div className="flex items-center gap-2 mb-6">
@@ -142,7 +142,7 @@ export function Experience() {
                 <h4 className="font-heading text-xl text-text-primary mb-1">
                   DEAN&apos;S LIST HONOREE
                 </h4>
-                <p className="desc-text">
+                <p className="desc-text text-sm">
                   Recognized for consistent academic distinction as 1st Honor and 2nd Honor student.
                 </p>
               </div>
@@ -153,7 +153,7 @@ export function Experience() {
                 <span className="label-mono text-xs text-text-secondary block mb-1">
                   INDUSTRY CERTIFICATIONS
                 </span>
-                <ul className="space-y-1.5 desc-text">
+                <ul className="space-y-1.5 desc-text text-sm">
                   <li>
                     <span className="label-mono text-[11px] text-text-primary mr-1.5">CISCO:</span>
                     <span>Introduction to Cybersecurity</span>
@@ -176,8 +176,8 @@ export function Experience() {
                   HACKATHONS & COLLABORATIONS
                 </span>
                 <div className="p-3 border border-dashed border-border-card bg-background/50">
-                  <p className="desc-text">
-                    No hackathon stories to tell (yet). But give me an invite, a team, and a challenge. I&apos;m all in!
+                  <p className="desc-text text-sm">
+                    Open for hackathon teams, rapid build challenges, and open-source collaboration!
                   </p>
                 </div>
               </div>

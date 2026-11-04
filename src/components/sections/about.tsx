@@ -15,9 +15,9 @@ export function About() {
   };
 
   return (
-    <section id="about" className="py-20 sm:py-28 border-t border-border-divider">
+    <section id="about" className="py-16 sm:py-24 lg:py-28 border-t border-border-divider scroll-mt-24 sm:scroll-mt-28">
       {/* Consistent Section Header Pattern */}
-      <div className="mb-12">
+      <div className="mb-10 sm:mb-12">
         <p className="label-mono text-xs text-text-secondary mb-2">02 — ABOUT ME</p>
         <h2 className="section-title text-text-primary mb-3">
           LET PEOPLE KNOW ME
@@ -27,40 +27,41 @@ export function About() {
         </p>
       </div>
 
-      {/* Main Content: Two Columns */}
+      {/* Main Content: Two Columns on desktop/tablet, stacked centered on mobile */}
       <motion.div
         {...reveal}
         className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-start"
       >
-        {/* Left Column: Profile Photo (Compact and neat) */}
-        <div className="md:col-span-4 lg:col-span-4 flex justify-start">
-          <div className="relative aspect-[4/5] w-full max-w-[280px] sm:max-w-[300px] border border-border-card bg-transparent p-2">
+        {/* Left Column: Profile Photo (Centered on mobile, styled identically to hero portrait) */}
+        <div className="md:col-span-4 lg:col-span-4 flex justify-center md:justify-start">
+          <div className="relative aspect-[4/5] w-full max-w-[260px] sm:max-w-[300px] border border-border-card bg-transparent p-2.5 dark:shadow-[0_0_40px_rgba(255,255,255,0.05)]">
             <div className="relative w-full h-full overflow-hidden bg-transparent">
               <Image
                 src="/profile.png"
                 alt="Marc Joefreal A. Guiang"
                 fill
-                sizes="(min-width: 768px) 280px, 100vw"
+                loading="lazy"
+                sizes="(min-width: 768px) 300px, 260px"
                 className="object-cover object-top"
               />
             </div>
-            <div className="absolute -top-1 -left-1 w-2 h-2 border-t border-l border-text-primary" />
-            <div className="absolute -top-1 -right-1 w-2 h-2 border-t border-r border-text-primary" />
-            <div className="absolute -bottom-1 -left-1 w-2 h-2 border-b border-l border-text-primary" />
-            <div className="absolute -bottom-1 -right-1 w-2 h-2 border-b border-r border-text-primary" />
+            <div className="absolute -top-1 -left-1 w-2.5 h-2.5 border-t border-l border-text-primary" />
+            <div className="absolute -top-1 -right-1 w-2.5 h-2.5 border-t border-r border-text-primary" />
+            <div className="absolute -bottom-1 -left-1 w-2.5 h-2.5 border-b border-l border-text-primary" />
+            <div className="absolute -bottom-1 -right-1 w-2.5 h-2.5 border-b border-r border-text-primary" />
           </div>
         </div>
 
         {/* Right Column: Text & Mini Grid */}
         <div className="md:col-span-8 lg:col-span-8 flex flex-col">
           {/* Paragraph: Work Sans regular */}
-          <p className="body-p max-w-[65ch] mb-6">
+          <p className="body-p max-w-[65ch] mb-6 text-sm sm:text-base">
             I&apos;m an IT student who got hooked on coding the moment I turned a rough
             sketch into a working app. I care about the details: clean layouts, smooth
             interactions, and code that still makes sense months later.
           </p>
 
-          {/* Info row */}
+          {/* Info row: clean stacked on mobile, row on tablet/desktop */}
           <div className="py-4 border-y border-border-divider flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
             <div className="flex items-center">
               <span className="label-mono text-xs text-text-secondary mr-2.5">LOCATION:</span>
@@ -78,39 +79,39 @@ export function About() {
             </div>
           </div>
 
-          {/* 3-Column Mini Grid */}
+          {/* 3-Column Mini Grid: stacked with dividers on mobile, 3-column on tablet+ */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2 pb-8 border-b border-border-divider">
-            <div className="flex flex-col">
+            <div className="flex flex-col pb-4 sm:pb-0 border-b sm:border-b-0 border-border-divider/50">
               <span className="label-mono text-xs text-text-secondary mb-2">01 / WHAT I DO</span>
-              <p className="desc-text">
+              <p className="desc-text text-sm">
                 Build full-stack web apps, from clean UI to solid backend.
               </p>
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col pb-4 sm:pb-0 border-b sm:border-b-0 border-border-divider/50">
               <span className="label-mono text-xs text-text-secondary mb-2">02 / MY APPROACH</span>
-              <p className="desc-text">
+              <p className="desc-text text-sm">
                 Frontend engineering, backend architecture, database design, performance and polish.
               </p>
             </div>
             <div className="flex flex-col">
               <span className="label-mono text-xs text-text-secondary mb-2">03 / WHAT I&apos;M LEARNING</span>
-              <p className="desc-text">
+              <p className="desc-text text-sm">
                 TypeScript, Spring Boot, system design, and scalable cloud architectures.
               </p>
             </div>
           </div>
 
-          {/* Download Resume Button */}
+          {/* Download Resume Button: full-width on mobile (<640px) */}
           <div className="mt-8">
             <a
               href="/Marc_Joefreal_Guiang_CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
               download="Marc_Joefreal_Guiang_CV.pdf"
-              className="btn-outline px-6 py-3.5 gap-2"
+              className="btn-outline w-full sm:w-auto px-6 py-3.5 gap-2 text-center"
             >
               <Download className="w-4 h-4" />
-              DOWNLOAD RESUME
+              <span>DOWNLOAD RESUME</span>
             </a>
           </div>
         </div>
