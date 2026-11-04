@@ -85,10 +85,11 @@ export const projects: Project[] = [
       "A side project I'm building — a hiking marketplace where adventurers can discover trips and agencies can manage their teams, fleets, and bookings all in one place.",
     longDescription:
       "Pahinga is a passion project I started to learn Next.js properly. It's a platform that connects hikers with travel agencies, making it easy to browse trips, book adventures, and manage everything from drivers to coordinators. I built a multi-role auth system from scratch — hikers, drivers, coordinators, and admins all get their own experience. It's still a work in progress, but it's been an amazing learning experience in full-stack architecture.",
-    tags: ["Next.js", "React", "Tailwind CSS", "Node.js", "PostgreSQL", "Prisma"],
+    tags: ["Next.js", "React", "Tailwind CSS", "Node.js", "MySQL", "Render", "Vercel"],
     link: "#",
     status: "In Development",
     github: "https://github.com/MjGuiang03/pahinga",
+    image: "/images/pahinga/pahinga.png",
     features: [
       {
         title: "Role-Based Authentication",

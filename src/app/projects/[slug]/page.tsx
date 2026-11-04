@@ -35,36 +35,35 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
+    <main className="min-h-screen bg-background text-foreground pb-20">
       {/* Hero */}
-      <section className="relative pt-24 pb-20 px-4 overflow-hidden border-b border-foreground/10">
-
+      <section className="relative pt-12 pb-16 px-4 overflow-hidden border-b border-foreground/10">
         <div className="relative max-w-5xl mx-auto">
           <Link
             href="/#projects"
-            className="inline-flex items-center gap-2 text-sm text-foreground/50 hover:text-foreground transition-colors mb-10 group"
+            className="btn-outline px-4 py-2 text-xs mb-8 inline-flex items-center gap-2"
           >
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            <ArrowLeft className="w-3.5 h-3.5" />
             Back to Projects
           </Link>
 
-          <div className="flex flex-wrap gap-3 mb-6">
+          <div className="flex flex-wrap gap-2.5 mb-6">
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="px-3 py-1 text-xs font-medium rounded-full border border-foreground/20 text-foreground/70"
+                className="px-2.5 py-1 text-xs border border-foreground/20 text-foreground/80 bg-background"
               >
                 {tag}
               </span>
             ))}
             {project.status && (
-              <span className="px-3 py-1 text-xs font-semibold rounded-full bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border border-yellow-500/20">
+              <span className="label-mono px-2.5 py-1 text-xs border border-foreground/30 text-foreground bg-foreground/5">
                 {project.status}
               </span>
             )}
           </div>
 
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-4">
+          <h1 className="font-heading text-5xl sm:text-7xl lg:text-8xl tracking-wide text-foreground mb-4">
             {project.title}
           </h1>
 
@@ -93,14 +92,14 @@ export default async function ProjectPage({
               ]}
             />
           ) : project.image ? (
-            <div className="w-full aspect-[21/9] md:aspect-[3/1] rounded-3xl bg-foreground/[0.03] border border-foreground/10 overflow-hidden flex items-center justify-center relative shadow-2xl">
+            <div className="w-full aspect-[21/9] md:aspect-[3/1] border border-foreground/15 bg-foreground/[0.03] overflow-hidden flex items-center justify-center relative">
               <Image src={project.image} alt={project.title} fill className="object-cover" priority />
             </div>
           ) : (
-            <div className="w-full aspect-[21/9] md:aspect-[3/1] rounded-3xl bg-foreground/[0.03] border border-foreground/10 overflow-hidden flex items-center justify-center relative shadow-2xl">
-              <div className="flex flex-col items-center gap-4 text-foreground/30">
-                <ImageIcon className="w-16 h-16 opacity-50" />
-                <span className="text-lg font-medium tracking-widest uppercase">Project Cover Image</span>
+            <div className="w-full aspect-[21/9] md:aspect-[3/1] border border-foreground/15 bg-foreground/[0.03] overflow-hidden flex items-center justify-center relative">
+              <div className="flex flex-col items-center gap-3 text-foreground/30">
+                <ImageIcon className="w-12 h-12 stroke-1 opacity-50" />
+                <span className="label-mono text-xs tracking-wider">Project Cover Image · In Development</span>
               </div>
             </div>
           )}
@@ -108,21 +107,23 @@ export default async function ProjectPage({
       </section>
 
       {/* Overview */}
-      <section className="py-20 px-4 border-b border-foreground/10">
-        <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-12">
+      <section className="py-16 px-4 border-b border-foreground/10">
+        <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-12 items-start">
           <div className="md:col-span-2">
-            <h2 className="text-2xl font-bold mb-6 tracking-tight">Overview</h2>
-            <p className="text-lg text-foreground/70 leading-relaxed">
+            <h2 className="font-heading text-3xl sm:text-4xl text-foreground tracking-wide mb-4">
+              OVERVIEW
+            </h2>
+            <p className="text-base sm:text-lg text-foreground/75 leading-relaxed">
               {project.longDescription}
             </p>
           </div>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3">
             {project.link && project.link !== "#" && (
               <a
                 href={project.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-5 py-3 bg-foreground text-background font-semibold text-sm rounded-full hover:bg-foreground/90 transition-all active:scale-95"
+                className="btn-outline px-5 py-3 text-xs gap-2"
               >
                 <ExternalLink className="w-4 h-4" />
                 Live Demo
@@ -133,10 +134,10 @@ export default async function ProjectPage({
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-5 py-3 border border-foreground/20 text-foreground font-semibold text-sm rounded-full hover:bg-foreground/5 transition-all active:scale-95"
+                className="btn-outline px-5 py-3 text-xs gap-2"
               >
                 <FaGithub className="w-4 h-4" />
-                GitHub
+                View Code
               </a>
             )}
           </div>
@@ -144,20 +145,22 @@ export default async function ProjectPage({
       </section>
 
       {/* Key Features */}
-      <section className="py-20 px-4 border-b border-foreground/10">
+      <section className="py-16 px-4 border-b border-foreground/10">
         <div className="max-w-5xl mx-auto">
-          <h2 className="text-2xl font-bold mb-12 tracking-tight">Key Features</h2>
+          <h2 className="font-heading text-3xl sm:text-4xl text-foreground tracking-wide mb-8">
+            KEY FEATURES
+          </h2>
           <div className="grid md:grid-cols-2 gap-6">
             {project.features.map((feature, i) => (
               <div
                 key={i}
-                className="p-6 rounded-2xl border border-foreground/10 bg-foreground/[0.02] hover:bg-foreground/[0.04] transition-colors"
+                className="p-6 border border-foreground/15 bg-foreground/[0.015]"
               >
                 <div className="flex items-center gap-3 mb-3">
-                  <div className="w-2 h-2 rounded-full bg-foreground/50" />
-                  <h3 className="font-semibold text-foreground">{feature.title}</h3>
+                  <div className="w-2 h-2 bg-foreground" />
+                  <h3 className="font-semibold text-foreground text-base">{feature.title}</h3>
                 </div>
-                <p className="text-foreground/60 text-sm leading-relaxed pl-5">
+                <p className="text-foreground/70 text-sm leading-relaxed pl-5">
                   {feature.description}
                 </p>
               </div>
@@ -167,29 +170,33 @@ export default async function ProjectPage({
       </section>
 
       {/* Challenges & Outcome */}
-      <section className="py-20 px-4">
+      <section className="py-16 px-4">
         <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-12">
           <div>
-            <h2 className="text-2xl font-bold mb-6 tracking-tight">Challenges</h2>
-            <p className="text-foreground/70 leading-relaxed">{project.challenges}</p>
+            <h2 className="font-heading text-3xl sm:text-4xl text-foreground tracking-wide mb-4">
+              CHALLENGES
+            </h2>
+            <p className="text-foreground/75 leading-relaxed text-sm sm:text-base">{project.challenges}</p>
           </div>
           <div>
-            <h2 className="text-2xl font-bold mb-6 tracking-tight">Outcome</h2>
-            <p className="text-foreground/70 leading-relaxed">{project.outcome}</p>
+            <h2 className="font-heading text-3xl sm:text-4xl text-foreground tracking-wide mb-4">
+              OUTCOME
+            </h2>
+            <p className="text-foreground/75 leading-relaxed text-sm sm:text-base">{project.outcome}</p>
           </div>
         </div>
 
         {/* Navigation between projects */}
-        <div className="max-w-5xl mx-auto mt-20 pt-12 border-t border-foreground/10 flex justify-between items-center gap-4 flex-wrap">
+        <div className="max-w-5xl mx-auto mt-16 pt-8 border-t border-foreground/10 flex justify-between items-center gap-4 flex-wrap">
           {projects.map((p) =>
             p.slug !== project.slug ? (
               <Link
                 key={p.slug}
                 href={`/projects/${p.slug}`}
-                className="group flex items-center gap-3 text-foreground/60 hover:text-foreground transition-colors"
+                className="btn-outline px-4 py-2 text-xs gap-2"
               >
-                <span className="text-sm font-medium">Next: {p.title}</span>
-                <ArrowLeft className="w-4 h-4 rotate-180 group-hover:translate-x-1 transition-transform" />
+                <span>Next: {p.title}</span>
+                <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
               </Link>
             ) : null
           )}

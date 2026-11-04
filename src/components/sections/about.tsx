@@ -2,91 +2,121 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-
-const facts = [
-  { label: "Location", value: "Metro Manila, PH" },
-  { label: "Status", value: "Open to internships, junior roles, and freelance", live: true },
-];
-
-const hairline = "border-foreground/[0.08]";
+import { Download } from "lucide-react";
 
 export function About() {
   const reduceMotion = useReducedMotion();
 
   const reveal = {
-    initial: { opacity: 0, y: reduceMotion ? 0 : 12 },
+    initial: { opacity: 0, y: reduceMotion ? 0 : 16 },
     whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "-80px" },
+    viewport: { once: true, margin: "-60px" },
     transition: { duration: reduceMotion ? 0 : 0.5, ease: "easeOut" as const },
   };
 
   return (
-    <section
-      id="about"
-      aria-labelledby="about-heading"
-      className={`border-t ${hairline} px-6 py-16 sm:px-10 sm:py-28`}
-    >
-      <div className="mx-auto max-w-[1040px]">
-        <h2
-          id="about-heading"
-          className="max-w-[24ch] text-[2.1rem] font-semibold leading-[1.12] tracking-tight text-foreground sm:text-5xl sm:leading-[1.1] [text-wrap:balance]"
-        >
-          I build full-stack web apps from scratch — clean UI, solid backend, shipped.
+    <section id="about" className="py-20 sm:py-28 border-t border-border-divider">
+      {/* Consistent Section Header Pattern */}
+      <div className="mb-12">
+        <p className="label-mono text-xs text-text-secondary mb-2">02 — ABOUT ME</p>
+        <h2 className="section-title text-text-primary mb-3">
+          LET PEOPLE KNOW ME
         </h2>
+        <p className="section-subhead max-w-[70ch]">
+          Get to know my background, philosophy, and where I&apos;m headed next.
+        </p>
+      </div>
 
-        <motion.div
-          {...reveal}
-          className="mt-8 grid grid-cols-1 items-start gap-8 sm:mt-16 md:grid-cols-[280px_minmax(0,1fr)] md:gap-16"
-        >
-          {/* LEFT: wide photo on mobile, stacked 4:5 card on desktop */}
-          <div className="w-full md:max-w-[280px]">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-foreground/10 bg-foreground/[0.03] md:aspect-[4/5]">
+      {/* Main Content: Two Columns */}
+      <motion.div
+        {...reveal}
+        className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-start"
+      >
+        {/* Left Column: Profile Photo (Compact and neat) */}
+        <div className="md:col-span-4 lg:col-span-4 flex justify-start">
+          <div className="relative aspect-[4/5] w-full max-w-[280px] sm:max-w-[300px] border border-border-card bg-transparent p-2">
+            <div className="relative w-full h-full overflow-hidden bg-transparent">
               <Image
                 src="/profile.png"
-                alt="Marc Joefreal Guiang"
+                alt="Marc Joefreal A. Guiang"
                 fill
                 sizes="(min-width: 768px) 280px, 100vw"
                 className="object-cover object-top"
               />
             </div>
-            <h3 className="mt-4 text-xl font-semibold tracking-tight text-foreground md:mt-5 md:text-lg">
-              Marc Joefreal Guiang
-            </h3>
+            <div className="absolute -top-1 -left-1 w-2 h-2 border-t border-l border-text-primary" />
+            <div className="absolute -top-1 -right-1 w-2 h-2 border-t border-r border-text-primary" />
+            <div className="absolute -bottom-1 -left-1 w-2 h-2 border-b border-l border-text-primary" />
+            <div className="absolute -bottom-1 -right-1 w-2 h-2 border-b border-r border-text-primary" />
+          </div>
+        </div>
+
+        {/* Right Column: Text & Mini Grid */}
+        <div className="md:col-span-8 lg:col-span-8 flex flex-col">
+          {/* Paragraph: Work Sans regular */}
+          <p className="body-p max-w-[65ch] mb-6">
+            I&apos;m an IT student who got hooked on coding the moment I turned a rough
+            sketch into a working app. I care about the details: clean layouts, smooth
+            interactions, and code that still makes sense months later.
+          </p>
+
+          {/* Info row */}
+          <div className="py-4 border-y border-border-divider flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
+            <div className="flex items-center">
+              <span className="label-mono text-xs text-text-secondary mr-2.5">LOCATION:</span>
+              <span className="font-sans font-normal text-sm text-text-primary">Metro Manila, PH</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="label-mono text-xs text-text-secondary mr-1.5">STATUS:</span>
+              <span className="relative flex h-2 w-2 shrink-0">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+              </span>
+              <span className="font-sans font-normal text-sm text-text-primary">
+                Open to internships, junior roles, and freelance
+              </span>
+            </div>
           </div>
 
-          {/* RIGHT: story + facts */}
-          <div className="flex min-w-0 flex-col gap-8 md:gap-10">
-            <p className="max-w-[58ch] text-[1.0625rem] leading-relaxed text-foreground/75 sm:text-lg">
-              I&apos;m an IT student who got hooked on coding the moment I turned a rough
-              sketch into a working app. I care about the details: clean layouts, smooth
-              interactions, and code that still makes sense months later.
-            </p>
-
-            {/* Mobile: label above value. sm+: label left, value right */}
-            <dl className={`max-w-[58ch] border-b ${hairline}`}>
-              {facts.map(({ label, value, live }) => (
-                <div
-                  key={label}
-                  className={`grid grid-cols-1 gap-1 border-t ${hairline} py-4 text-base sm:grid-cols-[96px_minmax(0,1fr)] sm:gap-4 sm:text-sm`}
-                >
-                  <dt className="text-sm text-foreground/50">{label}</dt>
-                  <dd className="flex items-start gap-2 text-foreground">
-                    {live && (
-                      <span className="relative mt-1.5 flex h-2 w-2 shrink-0" aria-hidden="true">
-                        <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 motion-safe:animate-ping" />
-                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                      </span>
-                    )}
-                    <span>{value}</span>
-                  </dd>
-                </div>
-              ))}
-            </dl>
+          {/* 3-Column Mini Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2 pb-8 border-b border-border-divider">
+            <div className="flex flex-col">
+              <span className="label-mono text-xs text-text-secondary mb-2">01 / WHAT I DO</span>
+              <p className="desc-text">
+                Build full-stack web apps, from clean UI to solid backend.
+              </p>
+            </div>
+            <div className="flex flex-col">
+              <span className="label-mono text-xs text-text-secondary mb-2">02 / MY APPROACH</span>
+              <p className="desc-text">
+                Frontend engineering, backend architecture, database design, performance and polish.
+              </p>
+            </div>
+            <div className="flex flex-col">
+              <span className="label-mono text-xs text-text-secondary mb-2">03 / WHAT I&apos;M LEARNING</span>
+              <p className="desc-text">
+                TypeScript, Spring Boot, system design, and scalable cloud architectures.
+              </p>
+            </div>
           </div>
-        </motion.div>
-      </div>
+
+          {/* Download Resume Button */}
+          <div className="mt-8">
+            <a
+              href="/Marc_Joefreal_Guiang_CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              download="Marc_Joefreal_Guiang_CV.pdf"
+              className="btn-outline px-6 py-3.5 gap-2"
+            >
+              <Download className="w-4 h-4" />
+              DOWNLOAD RESUME
+            </a>
+          </div>
+        </div>
+      </motion.div>
     </section>
   );
 }
 
-export default About; 
+export default About;

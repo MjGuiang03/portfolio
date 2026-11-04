@@ -18,22 +18,23 @@ export function ProjectGallery({ images }: ProjectGalleryProps) {
 
   return (
     <>
-      <div className="flex flex-col gap-4">
+      {/* 2-column on tablet/desktop, 1-column on mobile with compact aspect ratios */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {images.map((img, idx) => (
           <div
             key={idx}
-            className="rounded-3xl overflow-hidden relative border border-foreground/10 shadow-xl w-full aspect-video group cursor-pointer bg-foreground/[0.03]"
+            className="overflow-hidden relative border border-foreground/20 shadow-xs w-full aspect-[16/10] group cursor-pointer bg-foreground/[0.03] transition-colors hover:border-foreground/50"
             onClick={() => setSelectedImage(img)}
           >
             <Image
               src={img.src}
               alt={img.alt}
               fill
-              className="object-cover object-top group-hover:scale-[1.02] transition-transform duration-700"
+              className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
               priority={idx === 0}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-            <span className="absolute bottom-4 left-4 text-white text-xs font-bold tracking-widest uppercase pointer-events-none">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
+            <span className="absolute bottom-3 left-3 text-white text-[11px] font-mono tracking-wider uppercase pointer-events-none">
               {img.alt}
             </span>
           </div>
@@ -46,7 +47,7 @@ export function ProjectGallery({ images }: ProjectGalleryProps) {
           onClick={() => setSelectedImage(null)}
         >
           <button
-            className="absolute top-6 right-6 text-white/70 hover:text-white transition-colors"
+            className="absolute top-6 right-6 text-white/70 hover:text-white transition-colors cursor-pointer"
             onClick={(e) => {
               e.stopPropagation();
               setSelectedImage(null);

@@ -1,18 +1,18 @@
 import { Hero } from "@/components/sections/hero";
-import { TechStack } from "@/components/sections/tech-stack";
 import { About } from "@/components/sections/about";
-import { Features } from "@/components/sections/features";
+import { TechStack } from "@/components/sections/tech-stack";
 import { Projects } from "@/components/sections/projects";
+import { Experience } from "@/components/sections/experience";
 import { Contact } from "@/components/sections/contact";
 
 export default function Home() {
   return (
-    <div className="bg-background selection:bg-foreground/30 selection:text-foreground">
+    <div className="bg-background selection:bg-foreground selection:text-background">
       <Hero />
       <About />
       <TechStack />
-      <Features />
       <Projects />
+      <Experience />
       <Contact />
     </div>
   );

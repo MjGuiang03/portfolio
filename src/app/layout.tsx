@@ -1,19 +1,29 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bebas_Neue, Work_Sans, Cutive_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SectionIndicator } from "@/components/ui/section-indicator";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const bebasNeue = Bebas_Neue({
+  weight: "400",
+  variable: "--font-heading",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const workSans = Work_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const cutiveMono = Cutive_Mono({
+  weight: "400",
+  variable: "--font-mono",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -33,9 +43,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${bebasNeue.variable} ${workSans.variable} ${cutiveMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col pt-20 bg-background text-foreground transition-colors duration-300">
+      <body className="min-h-full flex flex-col pt-24 sm:pt-28 bg-background text-foreground transition-colors duration-300 font-sans">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -44,7 +54,7 @@ export default function RootLayout({
         >
           <Header />
           <SectionIndicator />
-          <main className="flex-grow max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 overflow-hidden">{children}</main>
+          <main className="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-12 overflow-hidden">{children}</main>
           <Footer />
         </ThemeProvider>
       </body>
