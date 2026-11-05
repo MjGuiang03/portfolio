@@ -34,7 +34,7 @@ export function ProjectGallery({ images }: ProjectGalleryProps) {
               priority={idx === 0}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-            <span className="absolute bottom-3 left-3 text-white text-[11px] font-mono tracking-wider uppercase pointer-events-none">
+            <span className="absolute bottom-3 left-3 text-white text-[11px] font-sans font-medium tracking-wide uppercase pointer-events-none">
               {img.alt}
             </span>
           </div>

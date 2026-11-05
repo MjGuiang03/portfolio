@@ -14,22 +14,7 @@ export function Hero() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         {/* Text Column: Mobile order matches Status pill → greeting → heading → description → stacked full-width buttons → social icons */}
         <div className="lg:col-span-7 flex flex-col items-start text-left order-1">
-          {/* Status pill: identical badge-mono style */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="badge-mono mb-4 sm:mb-6 max-w-full text-left"
-          >
-            <span className="relative flex h-2 w-2 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
-            </span>
-            <span className="text-text-primary text-[11px] sm:text-xs tracking-wider break-words">
-              OPEN TO INTERNSHIPS, JUNIOR ROLES, AND FREELANCE
-            </span>
-          </motion.div>
-
+        
           {/* Greeting: Work Sans regular */}
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -57,8 +42,7 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.28 }}
             className="body-p max-w-[65ch] mb-6 sm:mb-8 text-sm sm:text-base"
           >
-            Your go-to full-stack developer for building clean, fast, and real web
-            products from scratch.
+            A developer who enjoys turning ideas into useful digital experiences. Have an idea or a business that needs a website? I'd be happy to help bring it to life.
           </motion.p>
 
           {/* Two buttons: Stacked full-width on mobile (<640px), side-by-side on tablet/desktop */}
@@ -71,9 +55,11 @@ export function Hero() {
             <a href="#projects" className="btn-outline w-full sm:w-auto px-6 py-3.5 text-center">
               VIEW MY WORK →
             </a>
-            <a href="#contact" className="btn-outline w-full sm:w-auto px-6 py-3.5 text-center">
-              GET IN TOUCH →
-            </a>
+            <div className="rgb-spinning-border w-full sm:w-auto inline-flex">
+              <a href="#contact" className="btn-outline rgb-inner w-full sm:w-auto px-6 py-3.5 text-center !border-0">
+                GET IN TOUCH →
+              </a>
+            </div>
           </motion.div>
 
           {/* Social icons: Large tap targets on mobile */}

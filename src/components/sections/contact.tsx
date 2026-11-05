@@ -123,15 +123,16 @@ export function Contact() {
           </div>
         </div>
 
-        {/* Right Column: Send a message form card */}
+        {/* Right Column: Send a message form card with spinning RGB light border */}
         <div className="lg:col-span-7 order-2">
-          <div className="border border-border-card bg-foreground/[0.02] p-5 sm:p-7 lg:p-8">
-            <h3 className="card-title text-text-primary mb-3">
-              SEND A MESSAGE
-            </h3>
-            <p className="desc-text max-w-[65ch] mb-6 text-sm">
-              Send me a direct note and I&apos;ll reply to your email promptly.
-            </p>
+          <div className="rgb-spinning-border">
+            <div className="rgb-inner p-5 sm:p-7 lg:p-8">
+              <h3 className="card-title text-text-primary mb-3">
+                SEND A MESSAGE
+              </h3>
+              <p className="desc-text max-w-[65ch] mb-6 text-sm">
+                Send me a direct note and I&apos;ll reply to your email promptly.
+              </p>
 
             {status === "success" && (
               <motion.div
@@ -218,6 +219,7 @@ export function Contact() {
                 <Send className="w-3.5 h-3.5" />
               </button>
             </form>
+            </div>
           </div>
         </div>
       </div>

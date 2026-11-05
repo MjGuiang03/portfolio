@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sun, Moon, Menu, X, ArrowUpRight } from "lucide-react";
+import { Sun, Moon, Menu, X, ArrowUpRight, Download } from "lucide-react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 
@@ -80,24 +80,24 @@ export function Header() {
             <Link
               href="/#hero"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="font-heading text-2xl sm:text-3xl lg:text-4xl tracking-wider text-text-primary hover:opacity-80 transition-opacity whitespace-nowrap"
+              className="font-heading text-2xl sm:text-3xl lg:text-4xl tracking-normal text-text-primary hover:opacity-80 transition-opacity whitespace-nowrap"
             >
               MARC JOEFREAL GUIANG
             </Link>
           </div>
 
-          {/* Desktop Center Nav items */}
-          <nav className="hidden lg:flex items-center justify-center gap-6 xl:gap-8">
+          {/* Desktop Center Nav items: Work Sans for clean, crisp, modern legibility */}
+          <nav className="hidden lg:flex items-center justify-center gap-7 xl:gap-8">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.substring(1);
               return (
                 <Link
                   key={link.label}
                   href={`/${link.href}`}
-                  className={`label-mono text-xs py-1.5 relative transition-colors duration-200 ${
+                  className={`font-sans text-[13px] tracking-[0.1em] uppercase py-1.5 relative transition-colors duration-200 ${
                     isActive
-                      ? "!text-text-primary font-medium"
-                      : "!text-text-secondary hover:!text-text-primary"
+                      ? "text-text-primary font-medium"
+                      : "text-text-secondary hover:text-text-primary font-normal"
                   }`}
                 >
                   {link.label}
@@ -126,9 +126,10 @@ export function Header() {
               target="_blank"
               rel="noopener noreferrer"
               download="Marc_Joefreal_Guiang_CV.pdf"
-              className="btn-outline px-5 py-2.5"
+              className="btn-outline px-5 py-2.5 gap-2"
             >
-              RESUME
+              <span>RESUME</span>
+              <Download className="w-3.5 h-3.5" />
             </a>
           </div>
 
@@ -175,7 +176,7 @@ export function Header() {
                     key={link.label}
                     href={`/${link.href}`}
                     onClick={() => handleNavClick(link.href)}
-                    className={`font-heading text-3xl sm:text-4xl tracking-wider py-2 border-b border-border-divider/50 flex items-center justify-between transition-colors ${
+                    className={`font-heading text-3xl sm:text-4xl tracking-normal py-2 border-b border-border-divider/50 flex items-center justify-between transition-colors ${
                       isActive ? "text-text-primary pl-2 border-l-4 border-l-text-primary" : "text-text-secondary hover:text-text-primary"
                     }`}
                   >
@@ -196,7 +197,7 @@ export function Header() {
                 className="btn-outline w-full py-4 text-xs gap-2"
               >
                 <span>DOWNLOAD RESUME</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <Download className="w-4 h-4" />
               </a>
 
               <div className="flex items-center justify-between text-xs text-text-secondary label-mono pt-2">

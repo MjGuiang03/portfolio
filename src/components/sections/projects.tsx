@@ -36,7 +36,7 @@ const projectList = [
     type: "PERSONAL PROJECT",
     role: "FULL STACK DEVELOPER",
     year: "2026",
-    image: "/images/pahinga/pahinga.png",
+    image: "/images/pahinga/pahinga1.png",
     description:
       "Hiking marketplace where adventurers discover trips and agencies manage their teams, fleets, and bookings in one place.",
     chips: ["NEXT.JS", "REACT", "TAILWIND CSS", "NODE.JS", "MONGODB"],

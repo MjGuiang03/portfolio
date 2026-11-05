@@ -56,9 +56,7 @@ export function About() {
         <div className="md:col-span-8 lg:col-span-8 flex flex-col">
           {/* Paragraph: Work Sans regular */}
           <p className="body-p max-w-[65ch] mb-6 text-sm sm:text-base">
-            I&apos;m an IT student who got hooked on coding the moment I turned a rough
-            sketch into a working app. I care about the details: clean layouts, smooth
-            interactions, and code that still makes sense months later.
+            I&apos;m an IT student who enjoys turning ideas into something people can actually use. What started as curiosity about coding grew into a genuine interest in building websites and applications. I enjoy figuring out how things work, paying attention to the little details, and creating experiences that are both useful and easy to navigate.
           </p>
 
           {/* Info row: clean stacked on mobile, row on tablet/desktop */}
@@ -84,19 +82,19 @@ export function About() {
             <div className="flex flex-col pb-4 sm:pb-0 border-b sm:border-b-0 border-border-divider/50">
               <span className="label-mono text-xs text-text-secondary mb-2">01 / WHAT I DO</span>
               <p className="desc-text text-sm">
-                Build full-stack web apps, from clean UI to solid backend.
+                I develop full-stack websites and applications, bringing together thoughtful interfaces and practical functionality.
               </p>
             </div>
             <div className="flex flex-col pb-4 sm:pb-0 border-b sm:border-b-0 border-border-divider/50">
               <span className="label-mono text-xs text-text-secondary mb-2">02 / MY APPROACH</span>
               <p className="desc-text text-sm">
-                Frontend engineering, backend architecture, database design, performance and polish.
+                I value simplicity, attention to detail, maintainable code, and solving problems with the right tools.
               </p>
             </div>
             <div className="flex flex-col">
               <span className="label-mono text-xs text-text-secondary mb-2">03 / WHAT I&apos;M LEARNING</span>
               <p className="desc-text text-sm">
-                TypeScript, Spring Boot, system design, and scalable cloud architectures.
+                Currently exploring System Design, Cloud Technologies, Cybersecurity, and Automation to broaden my skills and understanding of modern development.
               </p>
             </div>
           </div>

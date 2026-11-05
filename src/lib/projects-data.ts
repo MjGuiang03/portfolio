@@ -89,7 +89,7 @@ export const projects: Project[] = [
     link: "#",
     status: "In Development",
     github: "https://github.com/MjGuiang03/pahinga",
-    image: "/images/pahinga/pahinga.png",
+    image: "/images/pahinga/pahinga1.png",
     features: [
       {
         title: "Role-Based Authentication",

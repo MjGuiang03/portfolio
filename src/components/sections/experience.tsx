@@ -177,7 +177,7 @@ export function Experience() {
                 </span>
                 <div className="p-3 border border-dashed border-border-card bg-background/50">
                   <p className="desc-text text-sm">
-                    Open for hackathon teams, rapid build challenges, and open-source collaboration!
+                    Still looking for my first big opportunity, so if you've got a project or a team, I'd love to join!
                   </p>
                 </div>
               </div>

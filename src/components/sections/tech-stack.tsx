@@ -5,9 +5,18 @@ import { motion } from "framer-motion";
 const categories = [
   {
     num: "01 /",
-    title: "FRONTEND",
+    title: "FRONTEND & MOBILE",
     descriptor: "Interfaces & interaction",
-    chips: ["REACT", "NEXT.JS", "TYPESCRIPT", "TAILWIND CSS", "FRAMER MOTION"],
+    chips: [
+      "REACT",
+      "NEXT.JS",
+      "TYPESCRIPT",
+      "HTML/CSS",
+      "TAILWIND CSS",
+      "REACT NATIVE",
+      "FLUTTER",
+      "FRAMER MOTION",
+    ],
   },
   {
     num: "02 /",

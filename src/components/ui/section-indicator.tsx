@@ -102,10 +102,10 @@ export function SectionIndicator() {
                   x: isActive ? 0 : 4,
                 }}
                 transition={{ duration: 0.2 }}
-                className={`label-mono text-xs transition-colors duration-200 ${
+                className={`font-sans text-[11px] tracking-[0.1em] uppercase transition-colors duration-200 ${
                   isActive
-                    ? "!text-text-primary"
-                    : "!text-text-secondary group-hover:!text-text-primary"
+                    ? "text-text-primary font-medium"
+                    : "text-text-secondary group-hover:text-text-primary font-normal"
                 }`}
               >
                 {label}
