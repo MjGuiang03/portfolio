@@ -2,30 +2,25 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sun, Moon, Menu, X, ArrowUpRight, Download } from "lucide-react";
-import { useTheme } from "next-themes";
+import { Menu, X, ArrowUpRight, Download } from "lucide-react";
 import Link from "next/link";
 
 const navLinks = [
   { href: "#hero", label: "HOME" },
   { href: "#about", label: "ABOUT" },
-  { href: "#skills", label: "SKILLS" },
   { href: "#projects", label: "PROJECTS" },
+  { href: "#skills", label: "SKILLS" },
   { href: "#experience", label: "EXPERIENCE" },
   { href: "#contact", label: "CONTACT" },
 ];
 
 export function Header() {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-
     const handleScroll = () => {
-      const sectionIds = ["hero", "about", "skills", "projects", "experience", "contact"];
+      const sectionIds = ["hero", "about", "projects", "skills", "experience", "contact"];
       const scrollPos = window.scrollY + 160;
 
       for (let i = sectionIds.length - 1; i >= 0; i--) {
@@ -111,16 +106,6 @@ export function Header() {
 
           {/* Desktop Right action group */}
           <div className="hidden lg:flex flex-1 items-center justify-end gap-3.5">
-            {mounted && (
-              <button
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="p-2.5 border border-border-card text-text-primary hover:bg-text-primary hover:text-background transition-colors cursor-pointer"
-                aria-label="Toggle theme"
-              >
-                {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
-            )}
-
             <a
               href="/Marc_Joefreal_Guiang_CV.pdf"
               target="_blank"
@@ -135,16 +120,6 @@ export function Header() {
 
           {/* Mobile / Tablet Menu Button (shown < 1024px) */}
           <div className="flex lg:hidden items-center gap-3">
-            {mounted && (
-              <button
-                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                className="p-2.5 border border-border-card text-text-primary hover:bg-text-primary hover:text-background transition-colors cursor-pointer"
-                aria-label="Toggle theme"
-              >
-                {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
-            )}
-
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="p-2.5 border border-border-card text-text-primary hover:bg-text-primary hover:text-background transition-colors cursor-pointer"

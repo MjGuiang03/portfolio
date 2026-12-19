@@ -10,8 +10,8 @@ export default function Home() {
     <div className="bg-background selection:bg-foreground selection:text-background">
       <Hero />
       <About />
-      <TechStack />
       <Projects />
+      <TechStack />
       <Experience />
       <Contact />
     </div>

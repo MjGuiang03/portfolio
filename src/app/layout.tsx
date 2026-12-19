@@ -3,7 +3,6 @@ import { Bebas_Neue, Work_Sans, Cutive_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { ThemeProvider } from "@/components/theme-provider";
 import { SectionIndicator } from "@/components/ui/section-indicator";
 import { BackToTop } from "@/components/ui/back-to-top";
 
@@ -28,10 +27,7 @@ const cutiveMono = Cutive_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
-  ],
+  themeColor: "#000000",
 };
 
 export const metadata: Metadata = {
@@ -56,22 +52,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${bebasNeue.variable} ${workSans.variable} ${cutiveMono.variable} h-full antialiased`}
+      className={`dark ${bebasNeue.variable} ${workSans.variable} ${cutiveMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col pt-24 sm:pt-28 bg-background text-foreground transition-colors duration-300 font-sans">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <Header />
-          <SectionIndicator />
-          <main className="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-12 overflow-hidden">{children}</main>
-          <BackToTop />
-          <Footer />
-        </ThemeProvider>
+        <Header />
+        <SectionIndicator />
+        <main className="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-12 overflow-hidden">{children}</main>
+        <BackToTop />
+        <Footer />
       </body>
     </html>
   );

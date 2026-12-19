@@ -1,6 +1,46 @@
 "use client";
 
 import { motion } from "framer-motion";
+import type { IconType } from "react-icons";
+import {
+  SiReact, SiNextdotjs, SiTypescript, SiHtml5, SiTailwindcss, SiFlutter, SiFramer,
+  SiNodedotjs, SiExpress, SiPython, SiFlask, SiSpringboot, SiJsonwebtokens,
+  SiMysql, SiSqlite, SiMongodb, SiVercel, SiRender, SiResend,
+  SiGit, SiGithub, SiFigma, SiApachenetbeanside,
+} from "react-icons/si";
+import { FaJava, FaMobileAlt, FaCreditCard, FaBolt } from "react-icons/fa";
+import { VscVscode } from "react-icons/vsc";
+
+const chipIcons: Record<string, IconType> = {
+  "REACT": SiReact,
+  "NEXT.JS": SiNextdotjs,
+  "TYPESCRIPT": SiTypescript,
+  "HTML/CSS": SiHtml5,
+  "TAILWIND CSS": SiTailwindcss,
+  "REACT NATIVE": FaMobileAlt,
+  "FLUTTER": SiFlutter,
+  "FRAMER MOTION": SiFramer,
+  "NODE.JS": SiNodedotjs,
+  "EXPRESS": SiExpress,
+  "PYTHON": SiPython,
+  "FLASK": SiFlask,
+  "JAVA": FaJava,
+  "SPRING BOOT": SiSpringboot,
+  "JWT": SiJsonwebtokens,
+  "MYSQL": SiMysql,
+  "SQLITE": SiSqlite,
+  "MONGODB": SiMongodb,
+  "VERCEL": SiVercel,
+  "RENDER": SiRender,
+  "PAYMONGO": FaCreditCard,
+  "RESEND": SiResend,
+  "GIT": SiGit,
+  "GITHUB": SiGithub,
+  "VS CODE": VscVscode,
+  "NETBEANS": SiApachenetbeanside,
+  "FIGMA": SiFigma,
+  "POWER AUTOMATE": FaBolt,
+};
 
 const categories = [
   {
@@ -50,6 +90,12 @@ const categories = [
     descriptor: "Environment & workflow",
     chips: ["GIT", "GITHUB", "VS CODE", "NETBEANS", "FIGMA"],
   },
+  {
+    num: "06 /",
+    title: "AUTOMATION",
+    descriptor: "Workflow & process automation",
+    chips: ["POWER AUTOMATE"],
+  },
 ];
 
 export function TechStack() {
@@ -60,7 +106,7 @@ export function TechStack() {
       {/* Consistent Section Header Pattern */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
         <div>
-          <p className="label-mono text-xs text-text-secondary mb-2">03 — SKILLS & TECH STACK</p>
+          <p className="label-mono text-xs text-text-secondary mb-2">04 — SKILLS & TECH STACK</p>
           <h2 className="section-title text-text-primary mb-3">
             SHOW WHAT I CAN DO
           </h2>
@@ -97,11 +143,15 @@ export function TechStack() {
             </div>
 
             <div className="flex flex-wrap gap-2 pt-4 border-t border-border-divider">
-              {cat.chips.map((chip) => (
-                <span key={chip} className="chip-mono">
-                  {chip}
-                </span>
-              ))}
+              {cat.chips.map((chip) => {
+                const Icon = chipIcons[chip];
+                return (
+                  <span key={chip} className="chip-mono inline-flex items-center gap-1.5">
+                    {Icon && <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
+                    {chip}
+                  </span>
+                );
+              })}
             </div>
           </motion.div>
         ))}

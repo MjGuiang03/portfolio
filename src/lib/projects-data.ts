@@ -86,7 +86,7 @@ export const projects: Project[] = [
     longDescription:
       "Pahinga is a passion project I started to learn Next.js properly. It's a platform that connects hikers with travel agencies, making it easy to browse trips, book adventures, and manage everything from drivers to coordinators. I built a multi-role auth system from scratch — hikers, drivers, coordinators, and admins all get their own experience. It's still a work in progress, but it's been an amazing learning experience in full-stack architecture.",
     tags: ["Next.js", "React", "Tailwind CSS", "Node.js", "MongoDB"],
-    link: "#",
+    link: "https://pahinga-main.vercel.app/",
     status: "In Development",
     github: "https://github.com/MjGuiang03/pahinga",
     image: "/images/pahinga/pahinga1.png",
@@ -122,6 +122,58 @@ export const projects: Project[] = [
     outcome:
       "Pahinga works! Hikers can browse and book trips, agencies can manage their teams, and the responsive design makes it just as usable on a phone as on a desktop. It's been my biggest learning project for Next.js and full-stack architecture.",
     gradient: "from-emerald-500/20 via-teal-500/10 to-transparent",
+  },
+  {
+    slug: "bnr",
+    title: "Biyahe ni Ray (BNR)",
+    category: "Personal Project",
+    role: "Full Stack Developer",
+    year: "2026",
+    description:
+      "An adventure booking platform for Biyahe ni Ray — travelers pick a departure date, book seats for their group, upload proof of payment, and track their booking until the trip.",
+    longDescription:
+      "Biyahe ni Ray (\"Ray's Journey\") is a booking platform for scheduled group adventures across the Philippines — mountains, islands, and heritage trips. It's built for one organizer, not a marketplace, so the focus is on trust and an easy booking flow on mobile. Travelers browse adventures, choose a departure date with live seat counts, and book for one or more joiners. Payment happens through e-wallet or bank transfer, then travelers upload their receipt and an admin verifies it before the booking is confirmed. Behind it is a full admin side for managing adventures, departure batches, bookings, announcements, media, and platform settings.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL", "Cloudflare R2", "Resend"],
+    link: "https://bnr-adventure.vercel.app/",
+    status: "In Development",
+    github: "https://github.com/MjGuiang03/bnr",
+    features: [
+      {
+        title: "Departure Schedules & Seat Limits",
+        description:
+          "Each adventure has departure batches with their own dates and seat limits, so travelers see real availability before they commit — and the server re-checks price and seats on every booking.",
+      },
+      {
+        title: "Group Booking Flow",
+        description:
+          "A mobile-first booking form that lets one traveler book seats for multiple joiners, with inclusions, price, and dates shown up front.",
+      },
+      {
+        title: "Receipt-Based Payment Verification",
+        description:
+          "Travelers pay by e-wallet or bank transfer and upload their proof of payment to a private Cloudflare R2 bucket. Admins review the receipt and confirm the booking, and the traveler sees the status at every step.",
+      },
+      {
+        title: "Trip Preparation",
+        description:
+          "Confirmed travelers get a packing checklist and a digital waiver before the trip, and coordinators can check joiners in on the day.",
+      },
+      {
+        title: "Admin Dashboard",
+        description:
+          "Admin pages for adventures, bookings, users, announcements, videos, revenue reports, audit logs, and platform settings like payment QR codes.",
+      },
+      {
+        title: "Secure Auth & Notifications",
+        description:
+          "Signed JWT sessions with bcrypt-hashed passwords, role-based access for travelers, coordinators, and admins, plus in-app notifications, announcements, and email-based password reset.",
+      },
+    ],
+    challenges:
+      "BNR started as a browser-only app that kept everything in localStorage. Moving it to a real PostgreSQL database with Prisma — while keeping the old mode around for local testing — meant reworking the whole data layer. I also had to harden security: replacing a readable role cookie with signed sessions, and moving price and seat checks to the server so bookings couldn't be tampered with from the client.",
+    outcome:
+      "The core flow works end to end: browse an adventure, pick a departure, book for a group, upload a receipt, and get confirmed by an admin. It's hosted on Vercel with a Neon database, and I'm still adding features like a coordinator workspace and online payments.",
+    gradient: "from-amber-500/20 via-orange-500/10 to-transparent",
   },
 ];
 

@@ -6,8 +6,8 @@ import { motion } from "framer-motion";
 const sections = [
   { id: "hero", label: "HOME" },
   { id: "about", label: "ABOUT" },
-  { id: "skills", label: "SKILLS" },
   { id: "projects", label: "PROJECTS" },
+  { id: "skills", label: "SKILLS" },
   { id: "experience", label: "EXPERIENCE" },
   { id: "contact", label: "CONTACT" },
 ];

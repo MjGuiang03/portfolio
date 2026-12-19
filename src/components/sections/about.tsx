@@ -4,6 +4,21 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Download } from "lucide-react";
 
+const pillars = [
+  {
+    title: "WHAT I DO",
+    text: "I develop full-stack websites and applications, bringing together thoughtful interfaces and practical functionality.",
+  },
+  {
+    title: "MY APPROACH",
+    text: "I value simplicity, attention to detail, maintainable code, and solving problems with the right tools.",
+  },
+  {
+    title: "WHAT I'M LEARNING",
+    text: "Currently exploring System Design, Cloud Technologies, Cybersecurity, and Automation to broaden my skills and understanding of modern development.",
+  },
+];
+
 export function About() {
   const reduceMotion = useReducedMotion();
 
@@ -72,32 +87,23 @@ export function About() {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
               </span>
               <span className="font-sans font-normal text-sm text-text-primary">
-                Open to internships, junior roles, and freelance
+                Open to junior roles and freelance
               </span>
             </div>
           </div>
 
-          {/* 3-Column Mini Grid: stacked with dividers on mobile, 3-column on tablet+ */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2 pb-8 border-b border-border-divider">
-            <div className="flex flex-col pb-4 sm:pb-0 border-b sm:border-b-0 border-border-divider/50">
-              <span className="label-mono text-xs text-text-secondary mb-2">01 / WHAT I DO</span>
-              <p className="desc-text text-sm">
-                I develop full-stack websites and applications, bringing together thoughtful interfaces and practical functionality.
-              </p>
-            </div>
-            <div className="flex flex-col pb-4 sm:pb-0 border-b sm:border-b-0 border-border-divider/50">
-              <span className="label-mono text-xs text-text-secondary mb-2">02 / MY APPROACH</span>
-              <p className="desc-text text-sm">
-                I value simplicity, attention to detail, maintainable code, and solving problems with the right tools.
-              </p>
-            </div>
-            <div className="flex flex-col">
-              <span className="label-mono text-xs text-text-secondary mb-2">03 / WHAT I&apos;M LEARNING</span>
-              <p className="desc-text text-sm">
-                Currently exploring System Design, Cloud Technologies, Cybersecurity, and Automation to broaden my skills and understanding of modern development.
-              </p>
-            </div>
-          </div>
+          {/* Pillars: rows with label beside text */}
+          <ul className="border-t border-border-divider">
+            {pillars.map((item) => (
+              <li
+                key={item.title}
+                className="grid grid-cols-1 sm:grid-cols-[12rem_1fr] gap-x-6 gap-y-2 py-5 border-b border-border-divider"
+              >
+                <h3 className="label-mono text-xs text-text-primary sm:pt-1">{item.title}</h3>
+                <p className="desc-text text-sm max-w-[60ch]">{item.text}</p>
+              </li>
+            ))}
+          </ul>
 
           {/* Download Resume Button: full-width on mobile (<640px) */}
           <div className="mt-8">
